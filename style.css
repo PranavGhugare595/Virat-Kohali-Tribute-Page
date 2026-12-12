@@ -1,0 +1,363 @@
+/* =========================================
+   1. CSS Variables & Base Reset
+   ========================================= */
+:root {
+  --navy: #0a632b;
+  --royal-blue: #25397a;
+  --gold: #f5360b;
+  --gold-light: #fef3c7;
+  --bg-light: #f8fafc;
+  --surface: #ffffff;
+  --text-dark: #0f172a;
+  --text-muted: #919cab;
+  --border: #e2e8f0;
+  --radius: 12px;
+  --shadow: 0 4px 16px rgba(10, 36, 99, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+/* Reusable Container */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   2. Navigation Bar
+   ========================================= */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--navy);
+  border-bottom: 3px solid var(--gold);
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 64px;
+}
+
+.logo {
+  color: #ffffff;
+  font-size: 1.5rem;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--gold);
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+}
+
+.nav-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--gold);
+}
+
+/* =========================================
+   3. Hero Section & Jersey Graphic
+   ========================================= */
+.hero {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--royal-blue) 100%);
+  color: #ffffff;
+  padding: 72px 0;
+}
+
+.hero-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1 1 500px;
+}
+
+.badge {
+  display: inline-block;
+  background-color: rgba(245, 158, 11, 0.2);
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #dbeafe;
+  margin-bottom: 28px;
+  max-width: 540px;
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #fbbf24;
+  transform: translateY(-2px);
+}
+
+/* Pure CSS Jersey Graphic */
+.hero-card {
+  flex: 0 0 auto;
+  margin: 0 auto;
+}
+
+.jersey-box {
+  width: 220px;
+  height: 250px;
+  background: linear-gradient(180deg, #1d4ed8 0%, #0f172a 100%);
+  border: 3px solid var(--gold);
+  border-radius: 20px 20px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  position: relative;
+}
+
+.jersey-country {
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  color: var(--gold);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.jersey-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: #ffffff;
+}
+
+.jersey-number {
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--gold);
+  margin-top: 6px;
+}
+
+/* =========================================
+   4. Sections & Cards
+   ========================================= */
+.section {
+  padding: 56px 0 16px;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  color: var(--navy);
+  margin-bottom: 24px;
+  padding-left: 14px;
+  border-left: 5px solid var(--gold);
+}
+
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow);
+}
+
+.bio-card p+p {
+  margin-top: 14px;
+}
+
+.bio-card p {
+  color: var(--text-muted);
+  font-size: 1.05rem;
+}
+
+/* =========================================
+   5. Stats Grid
+   ========================================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+
+.stat-card {
+  text-align: center;
+  border-top: 4px solid var(--royal-blue);
+  transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+.stat-card h3 {
+  font-size: 2.25rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 4px;
+}
+
+.stat-note {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* =========================================
+   6. Career Milestones Timeline
+   ========================================= */
+.timeline {
+  border-left: 3px solid var(--royal-blue);
+  margin-left: 12px;
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.timeline-item {
+  position: relative;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 22px;
+  width: 14px;
+  height: 14px;
+  background-color: var(--gold);
+  border: 3px solid var(--navy);
+  border-radius: 50%;
+}
+
+.year {
+  display: inline-block;
+  background-color: var(--navy);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  margin-bottom: 8px;
+}
+
+.timeline-content h3 {
+  font-size: 1.15rem;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+
+.timeline-content p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* =========================================
+   7. Quote Banner & Footer
+   ========================================= */
+.quote-banner {
+  background: linear-gradient(135deg, var(--navy), var(--royal-blue));
+  color: #ffffff;
+  border-left: 6px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 36px 32px;
+  text-align: center;
+  margin: 24px 0 40px;
+}
+
+.quote-banner p {
+  font-size: 1.35rem;
+  font-style: italic;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.quote-banner footer {
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.footer {
+  background-color: var(--navy);
+  color: #cbd5e1;
+  text-align: center;
+  padding: 24px 0;
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   8. Mobile Responsiveness
+   ========================================= */
+@media (max-width: 640px) {
+  .nav-links {
+    gap: 14px;
+    font-size: 0.85rem;
+  }
+
+  .hero h1 {
+    font-size: 2.25rem;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+}
